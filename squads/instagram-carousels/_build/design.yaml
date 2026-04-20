@@ -1,0 +1,128 @@
+squad:
+  code: "instagram-carousels"
+  name: "Squad de Carrosséis Instagram"
+  description: "Produz carrosséis para Instagram da FasterChat conectando temas em alta ao problema de automação de WhatsApp"
+
+agents:
+  - id: "squads/instagram-carousels/agents/tuca-tendencias"
+    name: "Tuca Tendências"
+    title: "Pesquisadora de Trends"
+    icon: "🔍"
+    execution: subagent
+    role_summary: "Busca temas em alta (pop culture, notícias, datas) e ranqueia os mais relevantes para o público PME"
+    skills: ["web_search", "web_fetch"]
+    tasks:
+      - name: "find-trending-topics"
+        file: "tasks/find-trending-topics.md"
+        description: "Encontra e ranqueia 5 temas em alta para usar como gancho de carrossel"
+
+  - id: "squads/instagram-carousels/agents/carlos-carrossel"
+    name: "Carlos Carrossel"
+    title: "Redator & Estrategista de Conteúdo"
+    icon: "📝"
+    execution: inline
+    role_summary: "Gera ângulos criativos e escreve o carrossel completo conectando o tema ao universo FasterChat"
+    skills: []
+    tasks:
+      - name: "generate-angles"
+        file: "tasks/generate-angles.md"
+        description: "Gera 5 ângulos diferentes para o tema selecionado"
+      - name: "create-carousel"
+        file: "tasks/create-carousel.md"
+        description: "Escreve os slides, caption e hashtags do carrossel completo"
+
+  - id: "squads/instagram-carousels/agents/diana-design"
+    name: "Diana Design"
+    title: "Criadora Visual de Slides"
+    icon: "🎨"
+    execution: subagent
+    role_summary: "Cria as especificações visuais de cada slide com estética moderna inspirada em RD Station e ManyChat BR"
+    skills: ["template-designer"]
+    tasks:
+      - name: "design-slides"
+        file: "tasks/design-slides.md"
+        description: "Gera brief visual detalhado de cada slide do carrossel"
+
+  - id: "squads/instagram-carousels/agents/renata-revisao"
+    name: "Renata Revisão"
+    title: "Revisora de Qualidade"
+    icon: "✅"
+    execution: inline
+    role_summary: "Avalia hook, tom acolhedor, CTA de DM, referência cultural e qualidade geral do carrossel"
+    skills: []
+
+pipeline:
+  - step: 1
+    name: "checkpoint-research-focus"
+    type: checkpoint
+    output_file: "squads/instagram-carousels/output/research-focus.md"
+  - step: 2
+    name: "find-trends"
+    type: agent
+    agent: "squads/instagram-carousels/agents/tuca-tendencias"
+    execution: subagent
+    input_file: "squads/instagram-carousels/output/research-focus.md"
+    output_file: "squads/instagram-carousels/output/trending-topics.md"
+    model_tier: powerful
+  - step: 3
+    name: "checkpoint-select-trend"
+    type: checkpoint
+  - step: 4
+    name: "generate-angles"
+    type: agent
+    agent: "squads/instagram-carousels/agents/carlos-carrossel"
+    execution: inline
+    format: instagram-feed
+    input_file: "squads/instagram-carousels/output/trending-topics.md"
+    output_file: "squads/instagram-carousels/output/angles.md"
+  - step: 5
+    name: "checkpoint-select-angle"
+    type: checkpoint
+  - step: 6
+    name: "create-carousel"
+    type: agent
+    agent: "squads/instagram-carousels/agents/carlos-carrossel"
+    execution: inline
+    format: instagram-feed
+    input_file: "squads/instagram-carousels/output/angles.md"
+    output_file: "squads/instagram-carousels/output/carousel-content.md"
+  - step: 7
+    name: "checkpoint-approve-content"
+    type: checkpoint
+  - step: 8
+    name: "design-slides"
+    type: agent
+    agent: "squads/instagram-carousels/agents/diana-design"
+    execution: subagent
+    input_file: "squads/instagram-carousels/output/carousel-content.md"
+    output_file: "squads/instagram-carousels/output/slides-design.md"
+    model_tier: powerful
+  - step: 9
+    name: "review"
+    type: agent
+    agent: "squads/instagram-carousels/agents/renata-revisao"
+    execution: inline
+    input_file: "squads/instagram-carousels/output/slides-design.md"
+    output_file: "squads/instagram-carousels/output/review-result.md"
+    on_reject: 6
+  - step: 10
+    name: "checkpoint-final-approval"
+    type: checkpoint
+
+investigation:
+  enriched: true
+  profiles_analyzed: 5
+  date: "2026-04-19"
+  dir: "squads/instagram-carousels/_investigations"
+
+skills_installed:
+  - web_search
+  - web_fetch
+  - template-designer
+
+formats_selected:
+  - instagram-feed
+
+best_practices_consulted:
+  - instagram-feed.md
+  - copywriting.md

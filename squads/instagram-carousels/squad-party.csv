@@ -1,0 +1,6 @@
+id,name,title,icon,execution,role_summary,file
+tuca-tendencias,Tuca Tendências,Pesquisadora de Trends,🔍,subagent,"Busca temas em alta (pop culture, notícias, datas comemorativas) e ranqueia os 5 mais relevantes para o público PME da FasterChat",agents/tuca-tendencias.agent.md
+carlos-carrossel,Carlos Carrossel,Redator & Estrategista de Conteúdo,📝,inline,"Gera ângulos criativos e escreve o carrossel completo — slides, caption e hashtags — conectando o tema ao universo FasterChat com tom acolhedor",agents/carlos-carrossel.agent.md
+diana-design,Diana Design,Criadora Visual de Slides,🎨,subagent,"Cria o brief visual e renderiza os slides como PNGs reais (1080×1440px) usando image-creator — HTML/CSS via Playwright, estética RD Station + ManyChat BR",agents/diana-design.agent.md
+renata-revisao,Renata Revisão,Revisora de Qualidade,✅,inline,"Avalia hook, tom acolhedor, CTA de DM, referência cultural e qualidade geral do carrossel contra os critérios do quality-criteria.md",agents/renata-revisao.agent.md
+paulo-publisher,Paulo Publisher,Publicador de Conteúdo,📲,inline,"Publica o carrossel finalizado no Instagram via Graph API — confirma ordem dos slides e caption com o usuário antes de publicar",agents/paulo-publisher.agent.md

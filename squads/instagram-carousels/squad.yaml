@@ -1,0 +1,51 @@
+name: "Squad de Carrosséis Instagram"
+code: "instagram-carousels"
+description: "Produz carrosséis para Instagram da FasterChat conectando temas em alta ao problema de automação de WhatsApp para PMEs"
+version: "1.0"
+created: "2026-04-19"
+language: "pt-BR"
+
+pipeline:
+  file: "pipeline/pipeline.yaml"
+
+agents:
+  - id: "tuca-tendencias"
+    file: "agents/tuca-tendencias.agent.md"
+  - id: "carlos-carrossel"
+    file: "agents/carlos-carrossel.agent.md"
+  - id: "diana-design"
+    file: "agents/diana-design.agent.md"
+  - id: "renata-revisao"
+    file: "agents/renata-revisao.agent.md"
+  - id: "paulo-publisher"
+    file: "agents/paulo-publisher.agent.md"
+
+data:
+  research_brief: "pipeline/data/research-brief.md"
+  tone_of_voice: "pipeline/data/tone-of-voice.md"
+  domain_framework: "pipeline/data/domain-framework.md"
+  anti_patterns: "pipeline/data/anti-patterns.md"
+  quality_criteria: "pipeline/data/quality-criteria.md"
+  output_examples: "pipeline/data/output-examples.md"
+
+memory:
+  memories: "_memory/memories.md"
+  runs: "_memory/runs.md"
+
+output_dir: "output/"
+
+skills:
+  - template-designer
+  - image-creator
+  - instagram-publisher
+
+investigation:
+  enriched: true
+  profiles_analyzed: 5
+  date: "2026-04-19"
+  profiles:
+    - "@rdstation"
+    - "@manychatbr"
+    - "@hubspot"
+    - "@gohighlevel"
+    - "@clickfunnels"

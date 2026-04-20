@@ -1,0 +1,44 @@
+squad_code: "instagram-carousels"
+purpose: "Produção de carrosséis de Instagram para geração de leads da FasterChat"
+domain: "content"
+
+company:
+  name: "FasterChat"
+  tone: "Direto, conversacional, motivacional. Pega na dor do cliente de forma acolhedora. Linguagem acessível, resultados reais de clientes."
+  products: "IA de atendimento WhatsApp, CRM com funil visual, disparador de campanhas, agendamento automático, rastreamento de links, relatórios"
+
+language: "Português (Brasil)"
+
+context:
+  audience: "Leads potenciais — PMEs que ainda não conhecem a FasterChat"
+  platforms: "Instagram (carrosséis)"
+  tone: "Acolhedor e empático — pega na dor do cliente, soa humano e próximo"
+  visual_reference: "Estética moderna do RD Station e ManyChat — atual, limpa, referencia temas em alta"
+
+tools_needed:
+  - "template-designer"
+  - "image-ai-generator"
+  - "image-creator"
+  - "instagram-publisher"
+
+investigation:
+  enabled: true
+  profiles:
+    - url: "https://www.instagram.com/hubspot"
+      platform: "instagram"
+      investigation_mode: "profile_3"
+    - url: "https://www.instagram.com/rdstation"
+      platform: "instagram"
+      investigation_mode: "profile_3"
+    - url: "https://www.instagram.com/manychatbr"
+      platform: "instagram"
+      investigation_mode: "profile_3"
+    - url: "https://www.instagram.com/gohighlevel"
+      platform: "instagram"
+      investigation_mode: "profile_3"
+    - url: "https://www.instagram.com/clickfunnels"
+      platform: "instagram"
+      investigation_mode: "profile_3"
+
+target_formats:
+  - "instagram-feed"

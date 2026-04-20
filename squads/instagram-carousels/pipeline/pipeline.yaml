@@ -1,0 +1,90 @@
+name: "Pipeline de Carrosséis Instagram"
+squad: "instagram-carousels"
+version: "1.0"
+
+steps:
+  - step: 1
+    name: "checkpoint-research-focus"
+    file: "pipeline/steps/01-checkpoint-research-focus.md"
+    type: checkpoint
+
+  - step: 2
+    name: "find-trends"
+    file: "pipeline/steps/02-find-trends.md"
+    type: agent
+    agent: "tuca-tendencias"
+    execution: subagent
+    input: "output/research-focus.md"
+    output: "output/trending-topics.md"
+    model_tier: powerful
+
+  - step: 3
+    name: "checkpoint-select-trend"
+    file: "pipeline/steps/03-checkpoint-select-trend.md"
+    type: checkpoint
+
+  - step: 4
+    name: "generate-angles"
+    file: "pipeline/steps/04-generate-angles.md"
+    type: agent
+    agent: "carlos-carrossel"
+    execution: inline
+    input: "output/trending-topics.md"
+    output: "output/angles.md"
+    model_tier: powerful
+
+  - step: 5
+    name: "checkpoint-select-angle"
+    file: "pipeline/steps/05-checkpoint-select-angle.md"
+    type: checkpoint
+
+  - step: 6
+    name: "create-carousel"
+    file: "pipeline/steps/06-create-carousel.md"
+    type: agent
+    agent: "carlos-carrossel"
+    execution: inline
+    input: "output/angles.md"
+    output: "output/carousel-content.md"
+    model_tier: powerful
+
+  - step: 7
+    name: "checkpoint-approve-content"
+    file: "pipeline/steps/07-checkpoint-approve-content.md"
+    type: checkpoint
+
+  - step: 8
+    name: "design-slides"
+    file: "pipeline/steps/08-design-slides.md"
+    type: agent
+    agent: "diana-design"
+    execution: subagent
+    input: "output/carousel-content.md"
+    output: "output/slides-design.md"
+    model_tier: powerful
+
+  - step: 9
+    name: "review"
+    file: "pipeline/steps/09-review.md"
+    type: agent
+    agent: "renata-revisao"
+    execution: inline
+    input: "output/slides-design.md"
+    output: "output/review-result.md"
+    on_reject: 6
+
+  - step: 10
+    name: "checkpoint-final-approval"
+    file: "pipeline/steps/10-checkpoint-final-approval.md"
+    type: checkpoint
+
+  - step: 11
+    name: "publish-instagram"
+    file: "pipeline/steps/11-publish-instagram.md"
+    type: agent
+    agent: "paulo-publisher"
+    execution: inline
+    input: "output/slides-design.md"
+    output: "output/published-post.md"
+    skill: "instagram-publisher"
+    optional: true

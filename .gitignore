@@ -1,0 +1,17 @@
+# Browser profile (sessões privadas, cookies)
+_opensquad/_browser_profile/
+
+# Variáveis de ambiente
+.env
+
+# Logs do playwright
+.playwright-mcp/
+
+# Node modules
+node_modules/
+
+# PNGs gerados (grandes demais para git)
+squads/instagram-carousels/output/**/*.png
+
+# HTML gerados pelo render
+squads/instagram-carousels/output/**/*.html
